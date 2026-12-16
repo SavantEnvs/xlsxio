@@ -1,0 +1,16 @@
+project: savantenvs/xlsxio
+target: xlsxio-csv2xlsx
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/xlsxio-csv2xlsx/testsuite
+
+# The CSV arrives on stdin (a path argument starting with '/' is parsed as an option). On stdin input
+# csv2xlsx always writes ./data.xlsx (unlink + create, never read back), so it needs a writable cwd:
+# Mayhem's default cwd is read-only here (run 1: zipOpen failed on every input, 11 edges). /dev/shm is
+# writable tmpfs; each input recreates the file from scratch, so no state carries between inputs.
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/xlsxio_csv2xlsx -t -
+    cwd: /dev/shm
+    afl: true
+    timeout: 5

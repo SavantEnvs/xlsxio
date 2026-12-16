@@ -1,0 +1,11 @@
+project: savantenvs/xlsxio
+target: xlsxio-xlsx2csv
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/xlsxio-xlsx2csv/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/xlsxio_xlsx2csv -u -b @@
+    afl: true
+    timeout: 5
