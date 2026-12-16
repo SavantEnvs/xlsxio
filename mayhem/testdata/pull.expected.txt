@@ -1,0 +1,8 @@
+Available sheets:
+ - input
+Contents of first sheet:
+name	qty	note	
+alpha	1	has, comma	
+beta	22	say "hi"	
+multi
+line	333	ünïcödé	

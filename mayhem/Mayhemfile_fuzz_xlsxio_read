@@ -1,0 +1,11 @@
+project: savantenvs/xlsxio
+target: fuzz-xlsxio-read
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-xlsxio-read/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build/bin/fuzz_xlsxio_read
+    libfuzzer: true
+    timeout: 5
